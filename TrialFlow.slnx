@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TrialFlow.Domain/TrialFlow.Domain.csproj" />
+    <Project Path="src/TrialFlow.Infrastructure/TrialFlow.Infrastructure.csproj" />
+    <Project Path="src/TrialFlow.SddEngine/TrialFlow.SddEngine.csproj" />
+    <Project Path="src/TrialFlow.Web/TrialFlow.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TrialFlow.IntegrationTests/TrialFlow.IntegrationTests.csproj" />
+    <Project Path="tests/TrialFlow.UnitTests/TrialFlow.UnitTests.csproj" />
+  </Folder>
+</Solution>

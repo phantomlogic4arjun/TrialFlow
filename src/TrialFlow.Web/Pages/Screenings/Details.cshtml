@@ -1,0 +1,48 @@
+@page "{id:guid}"
+@model TrialFlow.Web.Pages.Screenings.DetailsModel
+
+@{
+    ViewData["Title"] = "Screening Details";
+}
+
+<div class="container mt-5">
+    <h1>Screening Details</h1>
+    <p class="text-muted">Complete details of the selected screening record.</p>
+
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-4">Screening Number</dt>
+        <dd class="col-sm-8">@Model.Screening!.ScreeningNumber.ToString("D4")</dd>
+
+        <dt class="col-sm-4">Age</dt>
+        <dd class="col-sm-8">@Model.Screening.Age</dd>
+
+        <dt class="col-sm-4">Informed Consent</dt>
+        <dd class="col-sm-8">@(Model.Screening.InformedConsent ? "Yes" : "No")</dd>
+
+        <dt class="col-sm-4">Previously Participated</dt>
+        <dd class="col-sm-8">@(Model.Screening.PreviouslyParticipatedInTrial ? "Yes" : "No")</dd>
+
+        <dt class="col-sm-4">Eligibility</dt>
+        <dd class="col-sm-8">
+            @if (Model.Screening.IsEligible)
+            {
+                <span class="badge bg-success">Eligible</span>
+            }
+            else
+            {
+                <span class="badge bg-warning text-dark">Not Eligible</span>
+            }
+        </dd>
+
+        <dt class="col-sm-4">Submitted At (UTC)</dt>
+        <dd class="col-sm-8">@Model.Screening.SubmittedAt.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+    </dl>
+
+    <hr />
+
+    <a asp-page="/Screenings/Index" class="btn btn-secondary">
+        Back to Screenings
+    </a>
+</div>

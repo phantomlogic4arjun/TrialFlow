@@ -1,0 +1,66 @@
+@page
+@model TrialFlow.Web.Pages.Screenings.IndexModel
+
+@{
+    ViewData["Title"] = "Saved Screenings";
+}
+
+<div class="container mt-5">
+    <h1>Screenings</h1>
+    <p class="text-muted">View and manage submitted screening records.</p>
+
+    <p>
+        <a asp-page="/Screenings/Create" class="btn btn-primary">
+            Create New Screening
+        </a>
+    </p>
+
+    @if (Model.Screenings.Count == 0)
+    {
+        <p>No screening records have been submitted yet.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Screening Number</th>
+                    <th>Age</th>
+                    <th>Consent</th>
+                    <th>Previous Trial</th>
+                    <th>Eligibility</th>
+                    <th>Submitted At (UTC)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var screening in Model.Screenings)
+                {
+                    <tr>
+                        <td>@screening.ScreeningNumber</td>
+                        <td>@screening.Age</td>
+                        <td>@(screening.InformedConsent ? "Yes" : "No")</td>
+                        <td>@(screening.PreviouslyParticipatedInTrial ? "Yes" : "No")</td>
+                        <td>
+                            @if (screening.IsEligible)
+                            {
+                                <span class="badge bg-success">Eligible</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Not Eligible</span>
+                            }
+                        </td>
+                        <td>@screening.SubmittedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                        <td>
+                            <a asp-page="/Screenings/Details"
+                               asp-route-id="@screening.Id">
+                                Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

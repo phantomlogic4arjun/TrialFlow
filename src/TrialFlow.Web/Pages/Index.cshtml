@@ -1,0 +1,24 @@
+ 
+ @page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-5">
+    <h1>Welcome to TrialFlow</h1>
+
+    <p class="lead">
+        A clinical trial screening management demonstration.
+    </p>
+
+    <p>
+        TrialFlow demonstrates how screening information can be
+        collected, evaluated, and managed.
+    </p>
+
+    <a asp-page="/Screenings/Index" class="btn btn-primary">
+        View Screenings
+    </a>
+</div>
