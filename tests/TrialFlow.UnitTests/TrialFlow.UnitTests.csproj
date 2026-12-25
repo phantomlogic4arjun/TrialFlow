@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\TrialFlow.Domain\TrialFlow.Domain.csproj" />
+    <ProjectReference Include="..\..\src\TrialFlow.SddEngine\TrialFlow.SddEngine.csproj" />
   </ItemGroup>
 
 </Project>

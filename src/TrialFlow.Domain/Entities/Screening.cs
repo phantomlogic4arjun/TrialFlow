@@ -12,6 +12,8 @@ public class Screening
 
     public bool PreviouslyParticipatedInTrial { get; private set; }
 
+    public string? CurrentMedications { get; private set; }
+
     public bool IsEligible { get; private set; }
 
     public DateTime SubmittedAt { get; private set; }
@@ -35,6 +37,18 @@ public class Screening
             && !previouslyParticipatedInTrial;
 
         SubmittedAt = DateTime.UtcNow;
+    }
+
+    public Screening(
+        int age,
+        bool informedConsent,
+        bool previouslyParticipatedInTrial,
+        string? currentMedications)
+        : this(age, informedConsent, previouslyParticipatedInTrial)
+    {
+        CurrentMedications = string.IsNullOrWhiteSpace(currentMedications)
+            ? null
+            : currentMedications.Trim();
     }
 
     public void AssignScreeningNumber(int number)
