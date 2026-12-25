@@ -38,6 +38,16 @@
             </label>
         </div>
 
+        <div class="mb-4">
+            <label asp-for="CurrentMedications" class="form-label">
+                What medications are you currently taking? (optional)
+            </label>
+            <textarea asp-for="CurrentMedications"
+                      class="form-control"
+                      rows="3"></textarea>
+            <span asp-validation-for="CurrentMedications" class="text-danger"></span>
+        </div>
+
         <button type="submit" class="btn btn-primary">
             Submit Screening
         </button>
