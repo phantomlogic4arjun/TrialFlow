@@ -19,6 +19,7 @@ public class ScreeningConfiguration : IEntityTypeConfiguration<Screening>
         builder.Property(screening => screening.Age).IsRequired();
         builder.Property(screening => screening.InformedConsent).IsRequired();
         builder.Property(screening => screening.PreviouslyParticipatedInTrial).IsRequired();
+        builder.Property(screening => screening.CurrentMedications).IsRequired(false);
         builder.Property(screening => screening.IsEligible).IsRequired();
         builder.Property(screening => screening.SubmittedAt).IsRequired();
     }

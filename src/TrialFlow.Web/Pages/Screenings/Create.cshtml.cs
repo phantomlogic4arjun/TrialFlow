@@ -20,6 +20,9 @@ public class CreateModel(TrialFlowDbContext dbContext) : PageModel
     [BindProperty]
     public bool PreviouslyParticipatedInTrial { get; set; }
 
+    [BindProperty]
+    public string? CurrentMedications { get; set; }
+
     public bool HasSubmitted { get; private set; }
 
     public bool IsEligible { get; private set; }
@@ -34,7 +37,8 @@ public class CreateModel(TrialFlowDbContext dbContext) : PageModel
         var screening = new Screening(
             Age,
             InformedConsent,
-            PreviouslyParticipatedInTrial);
+            PreviouslyParticipatedInTrial,
+            CurrentMedications);
 
         IsEligible = screening.IsEligible;
         HasSubmitted = true;
@@ -66,4 +70,3 @@ public class CreateModel(TrialFlowDbContext dbContext) : PageModel
         return Page();
     }
 }
-

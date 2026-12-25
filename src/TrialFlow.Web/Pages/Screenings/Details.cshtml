@@ -24,6 +24,9 @@
         <dt class="col-sm-4">Previously Participated</dt>
         <dd class="col-sm-8">@(Model.Screening.PreviouslyParticipatedInTrial ? "Yes" : "No")</dd>
 
+        <dt class="col-sm-4">Current Medications</dt>
+        <dd class="col-sm-8" style="white-space: pre-wrap;">@(Model.Screening.CurrentMedications ?? "Not provided")</dd>
+
         <dt class="col-sm-4">Eligibility</dt>
         <dd class="col-sm-8">
             @if (Model.Screening.IsEligible)
